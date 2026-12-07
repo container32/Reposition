@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+    <meta>
+        <file-type type="string">FlightGear add-on menu bar items</file-type>
+        <format-version type="int">1</format-version>
+    </meta>
+    <menubar-items>
+        <menu>
+            <label>Reposition</label>
+            <item>
+                <label>Reposition aircraft</label>
+                <binding>
+                    <command>dialog-show</command>
+                    <dialog-name>reposition</dialog-name>
+                </binding>
+            </item>
+            <item>
+                <label>About</label>
+                <binding>
+                    <command>nasal</command>
+                    <script><![CDATA[
+                        var version = globals['__addon[me.container32.Reposition]__']._addon_version;
+                        canvas.MessageBox.information(
+                            "About",
+                            "Reposition addon " ~ version ~ " by container32@github",
+                            buttons = canvas.MessageBox.Ok
+                        );
+                    ]]></script>
+                </binding>
+            </item>
+        </menu>
+    </menubar-items>
+</PropertyList>

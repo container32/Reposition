@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+    <meta>
+        <file-type type="string">FlightGear add-on metadata</file-type>
+        <format-version type="int">1</format-version>
+    </meta>
+
+    <addon>
+        <identifier type="string">me.container32.Reposition</identifier>
+        <name type="string">Reposition</name>
+        <version type="string">1.0.1</version>
+
+        <authors>
+            <author>
+                <name type="string">container32</name>
+                <url type="string">https://github.com/container32</url>
+            </author>
+        </authors>
+
+        <short-description type="string">
+            Adjust position, orientation, and velocity without reloading aircraft.
+        </short-description>
+
+        <long-description type="string">
+            Adjust aircraft position, orientation, and velocity in-sim without reloading aircraft.
+        </long-description>
+
+        <license>
+            <designation type="string">MIT</designation>
+            <file type="string">LICENSE</file>
+        </license>
+
+        <min-FG-version type="string">2024.1</min-FG-version>
+        <max-FG-version type="string">none</max-FG-version>
+
+        <urls>
+            <home-page type="string">
+                https://github.com/container32/Reposition
+            </home-page>
+        </urls>
+
+        <tags>
+            <tag type="string">Reposition</tag>
+            <tag type="string">Position</tag>
+            <tag type="string">Velocity</tag>
+            <tag type="string">Attitude</tag>
+            <tag type="string">Approach</tag>
+        </tags>
+    </addon>
+</PropertyList>

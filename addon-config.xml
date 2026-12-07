@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <addons>
+    <by-id>
+      <me.container32.Reposition>
+        <addon-devel>
+          <fine>
+            <forward-value type="double" userarchive="y">10</forward-value>
+            <forward-unit type="string" userarchive="y">m</forward-unit>
+            <lateral-value type="double" userarchive="y">10</lateral-value>
+            <lateral-unit type="string" userarchive="y">m</lateral-unit>
+            <altitude-value type="double" userarchive="y">10</altitude-value>
+            <altitude-unit type="string" userarchive="y">ft</altitude-unit>
+            <speed-value type="string" userarchive="y"></speed-value>
+            <speed-unit type="string" userarchive="y">kt</speed-unit>
+            <speed-type type="string" userarchive="y">CAS</speed-type>
+          </fine>
+
+          <orientation>
+            <heading-deg type="double"></heading-deg>
+            <roll-deg type="double"></roll-deg>
+            <pitch-deg type="double"></pitch-deg>
+          </orientation>
+
+          <position>
+            <altitude-value type="string"></altitude-value>
+            <altitude-unit type="string" userarchive="y">ft</altitude-unit>
+            <mode-absolute type="bool">false</mode-absolute>
+            <mode-approach type="bool">true</mode-approach>
+            <latitude-deg type="string"></latitude-deg>
+            <longitude-deg type="string"></longitude-deg>
+            <icao type="string"></icao>
+            <runway type="string"></runway>
+            <distance-value type="string"></distance-value>
+            <distance-unit type="string" userarchive="y">Nm</distance-unit>
+            <glideslope-deg type="double">3.0</glideslope-deg>
+          </position>
+
+          <velocity>
+            <vertical-value type="string"></vertical-value>
+            <vertical-unit type="string" userarchive="y">ft/min</vertical-unit>
+            <horizontal-value type="string"></horizontal-value>
+            <horizontal-unit type="string" userarchive="y">kt</horizontal-unit>
+            <horizontal-type type="string" userarchive="y">GS</horizontal-type>
+            <azimuth-deg type="string"></azimuth-deg>
+          </velocity>
+        </addon-devel>
+      </me.container32.Reposition>
+    </by-id>
+  </addons>
+</PropertyList>
