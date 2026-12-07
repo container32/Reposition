@@ -92,7 +92,7 @@
     <text>
       <row>1</row><col>0</col>
       <halign>right</halign>
-      <label>left/right</label>
+      <label>left(+)/right(-)</label>
     </text>
     <input>
       <row>1</row><col>1</col>

@@ -114,13 +114,6 @@ var get_wind_ned = func() {
 
 
 var sync_from_aircraft = func() {
-    setprop(BASE ~ "/orientation/heading-deg",
-        num(sprintf("%.1f", getprop("/orientation/heading-deg") or 0.0)));
-    setprop(BASE ~ "/orientation/roll-deg",
-        num(sprintf("%.1f", getprop("/orientation/roll-deg") or 0.0)));
-    setprop(BASE ~ "/orientation/pitch-deg",
-        num(sprintf("%.1f", getprop("/orientation/pitch-deg") or 0.0)));
-
     var alt_ft = getprop("/position/altitude-ft") or 0.0;
     var alt_unit = getprop(BASE ~ "/position/altitude-unit") or "ft";
     setprop(BASE ~ "/position/altitude-value",
@@ -130,7 +123,32 @@ var sync_from_aircraft = func() {
     setprop(BASE ~ "/position/longitude-deg",
         sprintf("%.6f", getprop("/position/longitude-deg") or 0.0));
 
+    setprop(BASE ~ "/orientation/heading-deg",
+        num(sprintf("%.1f", getprop("/orientation/heading-deg") or 0.0)));
+    setprop(BASE ~ "/orientation/roll-deg",
+        num(sprintf("%.1f", getprop("/orientation/roll-deg") or 0.0)));
+    setprop(BASE ~ "/orientation/pitch-deg",
+        num(sprintf("%.1f", getprop("/orientation/pitch-deg") or 0.0)));
+
     var ned = get_ned_vel();
+    var w = get_wind_ned();
+    var sigma_sqrt = math.sqrt(air_density_ratio(alt_ft));
+
+    var f_unit = getprop(BASE ~ "/fine/speed-unit") or "kt";
+    var f_type = getprop(BASE ~ "/fine/speed-type") or "TAS";
+    var vf_fps = 0.0;
+    if (f_type == "GS") {
+        vf_fps = math.sqrt(ned[0]*ned[0] + ned[1]*ned[1] + ned[2]*ned[2]);
+    } else {
+        var an3 = ned[0] - w[0];
+        var ae3 = ned[1] - w[1];
+        var ad3 = ned[2] - w[2];
+        vf_fps = math.sqrt(an3*an3 + ae3*ae3 + ad3*ad3);
+        if (f_type == "CAS")
+            vf_fps = vf_fps * sigma_sqrt;
+    }
+    setprop(BASE ~ "/fine/speed-value",
+        sprintf("%.1f", from_fps(vf_fps, f_unit)));
 
     var vs_unit = getprop(BASE ~ "/velocity/vertical-unit") or "ft/min";
     setprop(BASE ~ "/velocity/vertical-value",
@@ -142,12 +160,11 @@ var sync_from_aircraft = func() {
     if (h_type == "GS") {
         vh_fps = math.sqrt(ned[0]*ned[0] + ned[1]*ned[1]);
     } else {
-        var w = get_wind_ned();
         var an = ned[0] - w[0];
         var ae = ned[1] - w[1];
         vh_fps = math.sqrt(an*an + ae*ae);
         if (h_type == "CAS")
-            vh_fps = vh_fps * math.sqrt(air_density_ratio(alt_ft));
+            vh_fps = vh_fps * sigma_sqrt;
     }
     setprop(BASE ~ "/velocity/horizontal-value",
         sprintf("%.1f", from_fps(vh_fps, h_unit)));
