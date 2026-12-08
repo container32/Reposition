@@ -176,6 +176,11 @@ var sync_from_aircraft = func() {
     if (az_deg < 0.0)
         az_deg += 360.0;
     setprop(BASE ~ "/velocity/azimuth-deg", sprintf("%.1f", az_deg));
+
+    var apt = airportinfo();
+    if (apt != nil) {
+        setprop(BASE ~ "/position/icao", apt.id);
+    }
 };
 
 var move_horizontal = func(key, bearing_offset, sign) {
