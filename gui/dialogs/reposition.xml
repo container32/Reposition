@@ -336,10 +336,10 @@
     <layout>hbox</layout>
 
     <text>
-      <label>altitude</label>
+      <label>altitude (MSL)</label>
     </text>
     <input>
-      <pref-width>130</pref-width>
+      <pref-width>120</pref-width>
       <property>/addons/by-id/me.container32.Reposition/addon-devel/position/altitude-value</property>
       <binding>
           <command>dialog-apply</command>
